@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Atelier Home
 
-## Getting Started
+Portfolio ecommerce storefront for modern furniture & home décor — priced in **₦ (NGN)** with **Paystack**, **Supabase**, and a clean design inspired by the Simen furniture theme.
 
-First, run the development server:
+## Stack
+
+- Next.js (App Router) + TypeScript + Tailwind CSS
+- Supabase (Auth, Postgres, Storage, RLS)
+- Paystack (NGN / kobo)
+
+## Getting started
 
 ```bash
+cd atelier-home
+npm install
+cp .env.local.example .env.local   # if needed — .env.local may already exist
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Purpose |
+|----------|---------|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key |
+| `SUPABASE_SERVICE_ROLE_KEY` | Service role (Paystack webhook stock updates) |
+| `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY` | Paystack public key |
+| `PAYSTACK_SECRET_KEY` | Paystack secret key |
+| `NEXT_PUBLIC_SITE_URL` | e.g. `http://localhost:3000` |
 
-## Learn More
+## Database
 
-To learn more about Next.js, take a look at the following resources:
+Schema lives in `supabase/migrations/`. Already applied to the linked project:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+supabase link --project-ref hhwaktlvyzsyfclbloap
+supabase db push
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Admin console
 
-## Deploy on Vercel
+Separate operations login (not the shop login):
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Sign up once via `/signup` (or create a user in Supabase Auth)
+2. Promote to admin:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```sql
+update public.profiles
+set role = 'admin'
+where id = (select id from auth.users where email = 'YOUR_EMAIL');
+```
+
+3. Open **[http://localhost:3000/admin/login](http://localhost:3000/admin/login)**
+
+Features: sidebar with nested menus, KPI dashboard, revenue area chart, order-status pie chart, category bar chart, products/orders/customers/inbox/settings.
+
+## Paystack
+
+**Demo mode (default):** `NEXT_PUBLIC_DEMO_PAYMENTS=true`  
+Checkout shows a clear notice, never opens Paystack, and places a **demo order** with no card charge.
+
+**Live payments:** set `NEXT_PUBLIC_DEMO_PAYMENTS=false` and add:
+
+1. Paystack test/live public + secret keys to `.env.local`
+2. Optional webhook URL: `https://YOUR_DOMAIN/api/paystack/webhook`
+
+Amounts are stored and charged in **kobo** (₦1 = 100 kobo).
+
+## Features
+
+**Storefront:** home (slideshow + product tabs + collections), shop filters, product detail, cart (guest + auth), checkout, orders, account, about, contact  
+
+**Admin:** dashboard stats, product CRUD + image upload to Storage, categories, order status updates  
+
+## Design note
+
+The customer UI intentionally preserves the clean Simen furniture aesthetic (Poppins, accent `#e34444`, dark menu bar, white product grids). Branding only: **Atelier Home**, NGN, Nigerian copy.
+
+## Image pipeline (next)
+
+Seed products currently use Unsplash placeholders. To swap in clean cutouts:
+
+1. Download furniture photos (Unsplash / Pexels)
+2. Remove backgrounds (`rembg` or remove.bg)
+3. Upload via Admin → Products → “upload to Supabase Storage”
+
+## Out of scope (v1)
+
+Wishlist, blog, multi-language, multi-currency, live Paystack keys, shipping carrier APIs, inventory sync, newsletter provider, visual redesign of the storefront.
