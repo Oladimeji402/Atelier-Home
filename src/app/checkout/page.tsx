@@ -113,7 +113,7 @@ export default function CheckoutPage() {
       clearLocal();
       await refresh();
       toast.success("Demo order placed", {
-        description: "No payment was taken — portfolio demo only.",
+        description: "No payment was charged.",
       });
       window.location.href = `/checkout/success?reference=${reference}&demo=1`;
     } catch (err) {
@@ -135,9 +135,8 @@ export default function CheckoutPage() {
     }
 
     if (demoMode) {
-      toast.message("Demo store — no live payment", {
-        description:
-          "This is a portfolio project. Real card charges are disabled.",
+      toast.message("Demo mode — payments are off", {
+        description: "Your order will be saved without charging a card.",
       });
       await placeDemoOrder();
       return;
@@ -235,13 +234,12 @@ export default function CheckoutPage() {
 
       {demoMode && (
         <div className="mb-8 border border-[#e34444]/30 bg-[#e34444]/06 px-4 py-3 text-sm text-[#333]">
-          <p className="font-bold text-accent">Portfolio demo — payments disabled</p>
+          <p className="font-bold text-accent">Demo mode — payments disabled</p>
           <p className="mt-1 text-muted">
-            Atelier Home is a showcase project. You can walk through checkout and
-            place a <strong>demo order</strong>, but no card is charged and
-            Paystack is not opened. Set{" "}
+            You can complete checkout and create an order, but no card is charged
+            and Paystack will not open. To enable live payments, set{" "}
             <code className="text-xs">NEXT_PUBLIC_DEMO_PAYMENTS=false</code> and
-            add Paystack keys when you want live payments.
+            add your Paystack keys.
           </p>
         </div>
       )}
@@ -313,7 +311,7 @@ export default function CheckoutPage() {
           </button>
           <p className="mt-3 text-xs text-muted">
             {demoMode
-              ? "Demo mode: no money will be taken. Order is saved for portfolio walkthrough only."
+              ? "Demo mode: no charge. The order is saved for testing only."
               : "You will be charged in Nigerian Naira (NGN)."}
           </p>
         </aside>

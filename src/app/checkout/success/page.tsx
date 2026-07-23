@@ -84,10 +84,10 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
 
       {isDemo ? (
         <div className="mx-auto max-w-lg space-y-3 text-sm text-muted">
-          <p className="font-bold text-accent">No payment was taken.</p>
+          <p className="font-bold text-accent">No payment was charged.</p>
           <p>
-            This is a portfolio demo of Atelier Home. Your order was saved so
-            you can explore order history and the admin console
+            Your demo order was saved so you can check order history and the
+            admin panel
             {amount ? ` (${formatNaira(amount)})` : ""}
             {reference ? ` · ref ${reference}` : ""}.
           </p>

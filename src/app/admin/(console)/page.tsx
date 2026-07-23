@@ -166,7 +166,7 @@ export default async function AdminDashboardPage() {
             Performance overview
           </h2>
           <p className="mt-1 text-sm text-[#6b7380]">
-            Live snapshot of Atelier Home commerce operations.
+            Sales, inventory, and order activity at a glance.
           </p>
         </div>
         <div className="flex gap-2">

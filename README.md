@@ -1,91 +1,123 @@
 # Atelier Home
 
-Portfolio ecommerce storefront for modern furniture & home décor — priced in **₦ (NGN)** with **Paystack**, **Supabase**, and a clean design inspired by the Simen furniture theme.
+Full-stack furniture ecommerce app — storefront + admin — built by **Bello Sulaimon** ([@Oladimeji402](https://github.com/Oladimeji402)).
+
+Prices are in **NGN**. Auth, products, cart, and orders run on **Supabase**. Checkout supports **Paystack** (demo mode is on by default so no live charges).
+
+**Live storefront:** `/` · **Admin:** `/admin/login`
+
+---
 
 ## Stack
 
-- Next.js (App Router) + TypeScript + Tailwind CSS
-- Supabase (Auth, Postgres, Storage, RLS)
-- Paystack (NGN / kobo)
+| Layer | Choice |
+|--------|--------|
+| App | Next.js (App Router), TypeScript, Tailwind CSS |
+| Backend | Supabase (Auth, Postgres, Storage, RLS) |
+| Payments | Paystack (NGN / kobo) |
+| Charts | Recharts (admin dashboard) |
 
-## Getting started
+---
+
+## Features
+
+**Store**
+- Home, shop filters, product detail
+- Guest + logged-in cart
+- Checkout (demo or Paystack)
+- Account, order history, contact form
+
+**Admin** (`/admin/login`)
+- Separate login and sidebar layout
+- Dashboard with KPIs and charts
+- Products, categories, orders, customers, inbox, settings
+- Image upload to Supabase Storage
+
+---
+
+## Setup
 
 ```bash
+git clone https://github.com/Oladimeji402/atelier-home.git
 cd atelier-home
 npm install
-cp .env.local.example .env.local   # if needed — .env.local may already exist
+cp .env.local.example .env.local
+# fill in Supabase keys
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+App: [http://localhost:3000](http://localhost:3000)
 
-## Environment variables
+### Environment
 
-| Variable | Purpose |
-|----------|---------|
-| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key |
-| `SUPABASE_SERVICE_ROLE_KEY` | Service role (Paystack webhook stock updates) |
-| `NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY` | Paystack public key |
-| `PAYSTACK_SECRET_KEY` | Paystack secret key |
-| `NEXT_PUBLIC_SITE_URL` | e.g. `http://localhost:3000` |
+```env
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_DEMO_PAYMENTS=true
 
-## Database
+# Optional — live Paystack (set DEMO_PAYMENTS=false)
+SUPABASE_SERVICE_ROLE_KEY=
+NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY=
+PAYSTACK_SECRET_KEY=
+```
 
-Schema lives in `supabase/migrations/`. Already applied to the linked project:
+### Database
+
+Migrations are in `supabase/migrations/`.
 
 ```bash
-supabase link --project-ref hhwaktlvyzsyfclbloap
+supabase link --project-ref YOUR_PROJECT_REF
 supabase db push
 ```
 
-### Admin console
+### Create an admin
 
-Separate operations login (not the shop login):
-
-1. Sign up once via `/signup` (or create a user in Supabase Auth)
-2. Promote to admin:
+1. Sign up at `/signup`
+2. Run in the SQL editor:
 
 ```sql
 update public.profiles
 set role = 'admin'
-where id = (select id from auth.users where email = 'YOUR_EMAIL');
+where id = (
+  select id from auth.users where email = 'your@email.com'
+);
 ```
 
-3. Open **[http://localhost:3000/admin/login](http://localhost:3000/admin/login)**
+3. Sign in at `/admin/login`
 
-Features: sidebar with nested menus, KPI dashboard, revenue area chart, order-status pie chart, category bar chart, products/orders/customers/inbox/settings.
+---
 
-## Paystack
+## Demo vs live payments
 
-**Demo mode (default):** `NEXT_PUBLIC_DEMO_PAYMENTS=true`  
-Checkout shows a clear notice, never opens Paystack, and places a **demo order** with no card charge.
+| `NEXT_PUBLIC_DEMO_PAYMENTS` | Behaviour |
+|-----------------------------|-----------|
+| `true` (default) | No Paystack popup. Order is saved; no card charge. |
+| `false` | Real Paystack init + webhook flow. |
 
-**Live payments:** set `NEXT_PUBLIC_DEMO_PAYMENTS=false` and add:
+---
 
-1. Paystack test/live public + secret keys to `.env.local`
-2. Optional webhook URL: `https://YOUR_DOMAIN/api/paystack/webhook`
+## Project layout
 
-Amounts are stored and charged in **kobo** (₦1 = 100 kobo).
+```
+src/app/           # routes (shop, checkout, admin, api)
+src/components/    # UI + admin shell/charts
+src/lib/           # supabase clients, types, site config
+supabase/          # SQL migrations
+```
 
-## Features
+---
 
-**Storefront:** home (slideshow + product tabs + collections), shop filters, product detail, cart (guest + auth), checkout, orders, account, about, contact  
+## Author
 
-**Admin:** dashboard stats, product CRUD + image upload to Storage, categories, order status updates  
+**Bello Sulaimon Oladimeji**  
+Lagos, Nigeria  
+Email: [olamoney665@gmail.com](mailto:olamoney665@gmail.com)  
+GitHub: [github.com/Oladimeji402](https://github.com/Oladimeji402)  
+Phone: 09013799068 · 07047897839
 
-## Design note
+---
 
-The customer UI intentionally preserves the clean Simen furniture aesthetic (Poppins, accent `#e34444`, dark menu bar, white product grids). Branding only: **Atelier Home**, NGN, Nigerian copy.
+## License
 
-## Image pipeline (next)
-
-Seed products currently use Unsplash placeholders. To swap in clean cutouts:
-
-1. Download furniture photos (Unsplash / Pexels)
-2. Remove backgrounds (`rembg` or remove.bg)
-3. Upload via Admin → Products → “upload to Supabase Storage”
-
-## Out of scope (v1)
-
-Wishlist, blog, multi-language, multi-currency, live Paystack keys, shipping carrier APIs, inventory sync, newsletter provider, visual redesign of the storefront.
+Personal / portfolio project. Feel free to fork for learning; please credit if you reuse substantial parts.

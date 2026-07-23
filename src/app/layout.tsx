@@ -35,7 +35,10 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className={`${poppins.variable} h-full`}>
-      <body className="flex min-h-full flex-col font-sans antialiased">
+      <body
+        className="flex min-h-full flex-col font-sans antialiased"
+        suppressHydrationWarning
+      >
         <CartProvider>
           <StoreShell categories={(categories as Category[]) ?? []}>
             {children}
