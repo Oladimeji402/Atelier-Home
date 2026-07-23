@@ -7,6 +7,7 @@ import { useCart } from "@/components/cart-provider";
 import { formatNaira } from "@/lib/types";
 import { createClient } from "@/lib/supabase/client";
 import { isDemoPayments } from "@/lib/demo";
+import { Reveal } from "@/components/fx/reveal";
 
 declare global {
   interface Window {
@@ -216,9 +217,9 @@ export default function CheckoutPage() {
 
   if (lines.length === 0) {
     return (
-      <div className="container-simen py-16 text-center">
-        <h1 className="section-title">Checkout</h1>
-        <div className="section-title-rule" />
+      <div className="container py-16 text-center">
+        <span className="eyebrow">Checkout</span>
+        <h1 className="section-title mb-4">Checkout</h1>
         <p className="text-muted">Your cart is empty.</p>
         <Link href="/shop" className="btn-accent mt-6 inline-flex">
           Continue shopping
@@ -228,13 +229,15 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="container-simen py-10">
-      <h1 className="section-title">Checkout</h1>
-      <div className="section-title-rule" />
+    <div className="container py-12">
+      <Reveal>
+        <span className="eyebrow">Checkout</span>
+        <h1 className="section-title mb-8">Complete your order</h1>
+      </Reveal>
 
       {demoMode && (
-        <div className="mb-8 border border-[#e34444]/30 bg-[#e34444]/06 px-4 py-3 text-sm text-[#333]">
-          <p className="font-bold text-accent">Demo mode — payments disabled</p>
+        <div className="soft-panel mb-8 border border-accent/20 px-5 py-4 text-sm">
+          <p className="font-semibold text-accent">Demo mode — payments disabled</p>
           <p className="mt-1 text-muted">
             You can complete checkout and create an order, but no card is charged
             and Paystack will not open. To enable live payments, set{" "}
@@ -245,8 +248,8 @@ export default function CheckoutPage() {
       )}
 
       <form onSubmit={onSubmit} className="grid gap-8 lg:grid-cols-3">
-        <div className="space-y-4 lg:col-span-2">
-          <h2 className="text-sm font-bold uppercase tracking-wide">
+        <div className="card-surface space-y-4 p-6 lg:col-span-2">
+          <h2 className="text-sm font-semibold text-foreground">
             Shipping details
           </h2>
           {(
@@ -260,7 +263,7 @@ export default function CheckoutPage() {
             ] as const
           ).map(([key, label, type]) => (
             <div key={key}>
-              <label className="mb-1 block text-xs font-bold uppercase" htmlFor={key}>
+              <label className="field-label" htmlFor={key}>
                 {label}
               </label>
               <input
@@ -271,32 +274,32 @@ export default function CheckoutPage() {
                 onChange={(e) =>
                   setForm((f) => ({ ...f, [key]: e.target.value }))
                 }
-                className="w-full border border-border px-3 py-2 text-sm outline-none focus:border-accent"
+                className="field-input"
               />
             </div>
           ))}
           {error && <p className="text-sm text-accent">{error}</p>}
         </div>
 
-        <aside className="h-fit border border-border p-5">
-          <h2 className="mb-4 text-sm font-bold uppercase tracking-wide">
+        <aside className="card-surface h-fit p-6">
+          <h2 className="mb-4 text-sm font-semibold text-foreground">
             Your order
           </h2>
           <ul className="space-y-2 text-sm">
             {lines.map((line) => (
               <li key={line.product_id} className="flex justify-between gap-2">
-                <span className="line-clamp-1">
+                <span className="line-clamp-1 text-muted">
                   {line.name} × {line.quantity}
                 </span>
-                <span className="shrink-0 font-bold">
+                <span className="shrink-0 font-medium text-foreground">
                   {formatNaira(line.price_kobo * line.quantity)}
                 </span>
               </li>
             ))}
           </ul>
-          <div className="mt-4 flex justify-between border-t border-border pt-3 font-bold">
+          <div className="mt-4 flex justify-between border-t border-border pt-3 font-semibold">
             <span>Total</span>
-            <span className="text-accent">{formatNaira(subtotalKobo)}</span>
+            <span className="text-foreground">{formatNaira(subtotalKobo)}</span>
           </div>
           <button
             type="submit"

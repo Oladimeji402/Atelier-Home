@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { ProductCard } from "@/components/product-card";
 import { SortSelect } from "@/components/sort-select";
+import { Reveal, RevealGroup, RevealItem } from "@/components/fx/reveal";
 import type { Category, Product } from "@/lib/types";
 
 type SearchParams = Promise<{
@@ -53,23 +54,23 @@ export default async function ShopPage({
   const { data: products } = await query;
 
   return (
-    <div className="container-simen py-10">
-      <div className="mb-8 text-center">
-        <h1 className="section-title">Shop</h1>
-        <div className="section-title-rule" />
+    <div className="container py-12">
+      <Reveal className="mb-10">
+        <span className="eyebrow">Catalogue</span>
+        <h1 className="section-title">Shop furniture &amp; decor</h1>
         {params.q && (
-          <p className="text-sm text-muted">Results for “{params.q}”</p>
+          <p className="mt-2 text-sm text-muted">Results for “{params.q}”</p>
         )}
-      </div>
+      </Reveal>
 
-      <div className="mb-8 flex flex-col gap-4 border border-border p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-2">
           <Link
             href="/shop"
-            className={`border px-3 py-1.5 text-xs font-bold uppercase tracking-wide ${
+            className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
               !params.category
-                ? "border-accent bg-accent text-white"
-                : "border-border hover:border-accent hover:text-accent"
+                ? "bg-foreground text-background"
+                : "bg-surface text-muted hover:text-foreground"
             }`}
           >
             All
@@ -78,10 +79,10 @@ export default async function ShopPage({
             <Link
               key={cat.id}
               href={`/shop?category=${cat.slug}`}
-              className={`border px-3 py-1.5 text-xs font-bold uppercase tracking-wide ${
+              className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
                 params.category === cat.slug
-                  ? "border-accent bg-accent text-white"
-                  : "border-border hover:border-accent hover:text-accent"
+                  ? "bg-foreground text-background"
+                  : "bg-surface text-muted hover:text-foreground"
               }`}
             >
               {cat.name}
@@ -97,11 +98,13 @@ export default async function ShopPage({
       </div>
 
       {(products as Product[] | null)?.length ? (
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+        <RevealGroup className="grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-4" stagger={0.06}>
           {(products as Product[]).map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <RevealItem key={product.id}>
+              <ProductCard product={product} />
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       ) : (
         <p className="py-16 text-center text-muted">No products found.</p>
       )}

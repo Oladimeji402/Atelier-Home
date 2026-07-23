@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { formatNaira, type Product } from "@/lib/types";
 import { AddToCartButton } from "@/components/add-to-cart-button";
 import { ProductCard } from "@/components/product-card";
+import { Reveal, RevealGroup, RevealItem } from "@/components/fx/reveal";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -51,8 +52,8 @@ export default async function ProductPage({ params }: Props) {
   }
 
   return (
-    <div className="container-simen py-10">
-      <nav className="mb-6 text-xs text-muted">
+    <div className="container py-12">
+      <nav className="mb-8 text-xs text-muted">
         <Link href="/" className="hover:text-accent">
           Home
         </Link>
@@ -64,8 +65,8 @@ export default async function ProductPage({ params }: Props) {
         <span className="text-foreground">{p.name}</span>
       </nav>
 
-      <div className="grid gap-10 lg:grid-cols-2">
-        <div className="relative aspect-square overflow-hidden border border-border bg-[#fafafa]">
+      <div className="grid gap-12 lg:grid-cols-2">
+        <Reveal y={20} className="relative aspect-square overflow-hidden rounded-2xl bg-surface">
           {p.image_url ? (
             <Image
               src={p.image_url}
@@ -76,24 +77,24 @@ export default async function ProductPage({ params }: Props) {
               priority
             />
           ) : null}
-          <div className="absolute top-3 left-3 flex gap-1">
+          <div className="absolute top-4 left-4 flex gap-1.5">
             {p.is_new && (
-              <span className="bg-badge-new px-2 py-0.5 text-[10px] font-bold text-white uppercase">
+              <span className="rounded-full bg-badge-new px-2.5 py-1 text-[10px] font-semibold text-white">
                 New
               </span>
             )}
             {p.is_sale && (
-              <span className="bg-accent px-2 py-0.5 text-[10px] font-bold text-white uppercase">
+              <span className="rounded-full bg-accent px-2.5 py-1 text-[10px] font-semibold text-white">
                 Sale
               </span>
             )}
           </div>
-        </div>
+        </Reveal>
 
-        <div>
-          <h1 className="text-2xl font-bold sm:text-3xl">{p.name}</h1>
-          <div className="mt-3 flex items-center gap-3">
-            <span className="text-xl font-bold text-accent">
+        <Reveal y={20} delay={0.1}>
+          <h1 className="font-display text-3xl sm:text-4xl">{p.name}</h1>
+          <div className="mt-4 flex items-center gap-3">
+            <span className="text-xl font-semibold text-foreground">
               {formatNaira(p.price_kobo)}
             </span>
             {p.compare_at_price_kobo &&
@@ -130,18 +131,22 @@ export default async function ProductPage({ params }: Props) {
           <div className="mt-8">
             <AddToCartButton product={p} />
           </div>
-        </div>
+        </Reveal>
       </div>
 
       {related?.length ? (
-        <section className="mt-16">
-          <h2 className="section-title">Related products</h2>
-          <div className="section-title-rule" />
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        <section className="mt-20">
+          <Reveal>
+            <span className="eyebrow">You may also like</span>
+            <h2 className="section-title mb-8">Related products</h2>
+          </Reveal>
+          <RevealGroup className="grid grid-cols-2 gap-5 md:grid-cols-4" stagger={0.08}>
             {related.map((item) => (
-              <ProductCard key={item.id} product={item} />
+              <RevealItem key={item.id}>
+                <ProductCard product={item} />
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </section>
       ) : null}
     </div>

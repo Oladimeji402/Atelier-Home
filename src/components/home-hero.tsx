@@ -3,8 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Magnetic } from "@/components/fx/magnetic";
+import { RevealGroup, RevealItem } from "@/components/fx/reveal";
 
 const slides = [
   {
@@ -48,6 +51,12 @@ const sideBanners = [
 export function HomeHero() {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
   const [selected, setSelected] = useState(0);
+  const heroRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const parallaxY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
@@ -66,38 +75,45 @@ export function HomeHero() {
   }, [emblaApi, onSelect]);
 
   return (
-    <section className="container-simen grid gap-4 py-6 lg:grid-cols-3">
-      <div className="relative overflow-hidden lg:col-span-2">
+    <section ref={heroRef} className="container grid gap-4 py-8 lg:grid-cols-3">
+      <div className="relative overflow-hidden rounded-2xl lg:col-span-2">
         <div className="overflow-hidden" ref={emblaRef}>
           <div className="flex">
             {slides.map((slide) => (
               <div key={slide.title} className="relative min-w-0 flex-[0_0_100%]">
-                <div className="relative aspect-[16/10] w-full bg-[#f5f5f5] sm:aspect-[16/9]">
-                  <Image
-                    src={slide.image}
-                    alt={slide.title}
-                    fill
-                    priority
-                    className="object-cover"
-                    sizes="(max-width: 1024px) 100vw, 66vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/20 to-transparent" />
-                  <div className="absolute inset-0 flex flex-col justify-center px-8 sm:px-12">
-                    <p className="animate-fade-up mb-2 text-xs font-bold tracking-[0.2em] text-white uppercase">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface sm:aspect-[16/9]">
+                  <motion.div
+                    className="absolute inset-0"
+                    style={{ y: parallaxY, scale: 1.12 }}
+                  >
+                    <Image
+                      src={slide.image}
+                      alt={slide.title}
+                      fill
+                      priority
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 66vw"
+                    />
+                  </motion.div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+                  <div className="absolute inset-0 flex flex-col justify-end px-8 pb-10 sm:px-12 sm:pb-14">
+                    <p className="animate-fade-up mb-2 text-xs font-medium tracking-[0.18em] text-white/80 uppercase [animation-delay:0ms]">
                       Atelier Home
                     </p>
-                    <h2 className="animate-fade-up max-w-md text-2xl font-bold text-white sm:text-4xl">
+                    <h2 className="font-display animate-fade-up max-w-md text-3xl leading-tight text-white sm:text-5xl [animation-delay:80ms]">
                       {slide.title}
                     </h2>
-                    <p className="animate-fade-up mt-2 max-w-sm text-sm text-white/90">
+                    <p className="animate-fade-up mt-3 max-w-sm text-sm text-white/85 [animation-delay:160ms]">
                       {slide.subtitle}
                     </p>
-                    <Link
-                      href={slide.href}
-                      className="btn-accent animate-fade-up mt-5 w-fit"
-                    >
-                      Shop now
-                    </Link>
+                    <Magnetic className="mt-6 w-fit" strength={0.4}>
+                      <Link
+                        href={slide.href}
+                        className="btn-accent animate-fade-up !border-white !bg-white !text-foreground hover:!border-accent hover:!bg-accent hover:!text-white [animation-delay:240ms]"
+                      >
+                        Shop now
+                      </Link>
+                    </Magnetic>
                   </div>
                 </div>
               </div>
@@ -108,28 +124,28 @@ export function HomeHero() {
         <button
           type="button"
           aria-label="Previous slide"
-          className="absolute top-1/2 left-3 z-10 -translate-y-1/2 bg-white/90 p-2 text-foreground hover:text-accent"
+          className="absolute top-1/2 left-4 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2.5 text-foreground shadow-sm hover:text-accent"
           onClick={() => emblaApi?.scrollPrev()}
         >
-          <ChevronLeft className="h-5 w-5" />
+          <ChevronLeft className="h-4 w-4" />
         </button>
         <button
           type="button"
           aria-label="Next slide"
-          className="absolute top-1/2 right-3 z-10 -translate-y-1/2 bg-white/90 p-2 text-foreground hover:text-accent"
+          className="absolute top-1/2 right-4 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2.5 text-foreground shadow-sm hover:text-accent"
           onClick={() => emblaApi?.scrollNext()}
         >
-          <ChevronRight className="h-5 w-5" />
+          <ChevronRight className="h-4 w-4" />
         </button>
 
-        <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
+        <div className="absolute bottom-5 left-1/2 flex -translate-x-1/2 gap-1.5">
           {slides.map((_, i) => (
             <button
               key={i}
               type="button"
               aria-label={`Go to slide ${i + 1}`}
-              className={`h-2 w-2 rounded-full ${
-                selected === i ? "bg-accent" : "bg-white/80"
+              className={`h-1.5 rounded-full transition-all ${
+                selected === i ? "w-6 bg-white" : "w-1.5 bg-white/50"
               }`}
               onClick={() => emblaApi?.scrollTo(i)}
             />
@@ -137,29 +153,33 @@ export function HomeHero() {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+      <RevealGroup
+        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1"
+        stagger={0.12}
+      >
         {sideBanners.map((banner) => (
-          <Link
-            key={banner.title}
-            href={banner.href}
-            className="group relative block aspect-[16/10] overflow-hidden bg-[#f5f5f5] lg:aspect-auto lg:min-h-[190px]"
-          >
-            <Image
-              src={banner.image}
-              alt={banner.title}
-              fill
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
-              sizes="(max-width: 1024px) 50vw, 33vw"
-            />
-            <div className="absolute inset-0 bg-black/25" />
-            <div className="absolute inset-0 flex items-end p-5">
-              <span className="text-lg font-bold tracking-wide text-white uppercase">
-                {banner.title}
-              </span>
-            </div>
-          </Link>
+          <RevealItem key={banner.title}>
+            <Link
+              href={banner.href}
+              className="group relative block aspect-[16/10] overflow-hidden rounded-2xl bg-surface lg:aspect-auto lg:min-h-[190px]"
+            >
+              <Image
+                src={banner.image}
+                alt={banner.title}
+                fill
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                sizes="(max-width: 1024px) 50vw, 33vw"
+              />
+              <div className="absolute inset-0 bg-black/20 transition-colors group-hover:bg-black/30" />
+              <div className="absolute inset-0 flex items-end p-6">
+                <span className="font-display text-xl text-white">
+                  {banner.title}
+                </span>
+              </div>
+            </Link>
+          </RevealItem>
         ))}
-      </div>
+      </RevealGroup>
     </section>
   );
 }

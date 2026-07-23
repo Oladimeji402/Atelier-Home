@@ -4,6 +4,7 @@ import { FormEvent, useState } from "react";
 import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
 import { siteConfig } from "@/lib/site";
+import { Reveal } from "@/components/fx/reveal";
 
 export default function ContactPage() {
   const [form, setForm] = useState({
@@ -37,12 +38,14 @@ export default function ContactPage() {
   }
 
   return (
-    <div className="container-simen py-14">
-      <h1 className="section-title">Contact us</h1>
-      <div className="section-title-rule" />
+    <div className="container py-16">
+      <Reveal>
+        <span className="eyebrow">Get in touch</span>
+        <h1 className="section-title mb-10">Contact us</h1>
+      </Reveal>
 
-      <div className="mx-auto grid max-w-4xl gap-10 lg:grid-cols-2">
-        <div className="text-sm text-muted">
+      <div className="grid max-w-4xl gap-10 lg:grid-cols-2">
+        <Reveal className="text-sm text-muted">
           <p>
             Questions about an order, a piece, or delivery in your city? Send a
             note — we typically reply within one business day.
@@ -77,9 +80,10 @@ export default function ContactPage() {
               </a>
             </li>
           </ul>
-        </div>
+        </Reveal>
 
-        <form onSubmit={onSubmit} className="space-y-4 border border-border p-6">
+        <Reveal delay={0.1}>
+        <form onSubmit={onSubmit} className="card-surface space-y-4 p-6">
           {(
             [
               ["name", "Name", "text"],
@@ -88,7 +92,7 @@ export default function ContactPage() {
             ] as const
           ).map(([key, label, type]) => (
             <div key={key}>
-              <label className="mb-1 block text-xs font-bold uppercase" htmlFor={key}>
+              <label className="field-label" htmlFor={key}>
                 {label}
               </label>
               <input
@@ -99,15 +103,12 @@ export default function ContactPage() {
                 onChange={(e) =>
                   setForm((f) => ({ ...f, [key]: e.target.value }))
                 }
-                className="w-full border border-border px-3 py-2 text-sm outline-none focus:border-accent"
+                className="field-input"
               />
             </div>
           ))}
           <div>
-            <label
-              className="mb-1 block text-xs font-bold uppercase"
-              htmlFor="message"
-            >
+            <label className="field-label" htmlFor="message">
               Message
             </label>
             <textarea
@@ -118,7 +119,7 @@ export default function ContactPage() {
               onChange={(e) =>
                 setForm((f) => ({ ...f, message: e.target.value }))
               }
-              className="w-full border border-border px-3 py-2 text-sm outline-none focus:border-accent"
+              className="field-input"
             />
           </div>
           {error && <p className="text-sm text-accent">{error}</p>}
@@ -133,6 +134,7 @@ export default function ContactPage() {
             {status === "sending" ? "Sending..." : "Send message"}
           </button>
         </form>
+        </Reveal>
       </div>
     </div>
   );

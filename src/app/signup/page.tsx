@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
+import { Reveal } from "@/components/fx/reveal";
 
 export default function SignupPage() {
   const router = useRouter();
@@ -47,17 +48,14 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="container-simen py-14">
-      <div className="mx-auto max-w-md border border-border p-6 sm:p-8">
-        <h1 className="mb-6 text-center text-xl font-bold uppercase tracking-wide">
-          Create account
+    <div className="container py-16">
+      <Reveal className="card-surface mx-auto max-w-md p-8">
+        <h1 className="font-display mb-6 text-center text-2xl">
+          Create your account
         </h1>
         <form onSubmit={onSubmit} className="space-y-4">
           <div>
-            <label
-              className="mb-1 block text-xs font-bold uppercase"
-              htmlFor="name"
-            >
+            <label className="field-label" htmlFor="name">
               Full name
             </label>
             <input
@@ -65,14 +63,11 @@ export default function SignupPage() {
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="w-full border border-border px-3 py-2 text-sm outline-none focus:border-accent"
+              className="field-input"
             />
           </div>
           <div>
-            <label
-              className="mb-1 block text-xs font-bold uppercase"
-              htmlFor="email"
-            >
+            <label className="field-label" htmlFor="email">
               Email
             </label>
             <input
@@ -81,14 +76,11 @@ export default function SignupPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full border border-border px-3 py-2 text-sm outline-none focus:border-accent"
+              className="field-input"
             />
           </div>
           <div>
-            <label
-              className="mb-1 block text-xs font-bold uppercase"
-              htmlFor="password"
-            >
+            <label className="field-label" htmlFor="password">
               Password
             </label>
             <input
@@ -98,7 +90,7 @@ export default function SignupPage() {
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full border border-border px-3 py-2 text-sm outline-none focus:border-accent"
+              className="field-input"
             />
           </div>
           {error && <p className="text-sm text-accent">{error}</p>}
@@ -109,11 +101,11 @@ export default function SignupPage() {
         </form>
         <p className="mt-4 text-center text-sm text-muted">
           Already have an account?{" "}
-          <Link href="/login" className="text-accent hover:underline">
+          <Link href="/login" className="font-medium text-accent hover:underline">
             Login
           </Link>
         </p>
-      </div>
+      </Reveal>
     </div>
   );
 }

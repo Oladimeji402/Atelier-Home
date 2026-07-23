@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
 import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
+import { Reveal } from "@/components/fx/reveal";
 
 function LoginForm() {
   const router = useRouter();
@@ -36,13 +37,13 @@ function LoginForm() {
   }
 
   return (
-    <div className="mx-auto max-w-md border border-border p-6 sm:p-8">
-      <h1 className="mb-6 text-center text-xl font-bold uppercase tracking-wide">
-        Login
+    <Reveal className="card-surface mx-auto max-w-md p-8">
+      <h1 className="font-display mb-6 text-center text-2xl">
+        Welcome back
       </h1>
       <form onSubmit={onSubmit} className="space-y-4">
         <div>
-          <label className="mb-1 block text-xs font-bold uppercase" htmlFor="email">
+          <label className="field-label" htmlFor="email">
             Email
           </label>
           <input
@@ -51,14 +52,11 @@ function LoginForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full border border-border px-3 py-2 text-sm outline-none focus:border-accent"
+            className="field-input"
           />
         </div>
         <div>
-          <label
-            className="mb-1 block text-xs font-bold uppercase"
-            htmlFor="password"
-          >
+          <label className="field-label" htmlFor="password">
             Password
           </label>
           <input
@@ -67,7 +65,7 @@ function LoginForm() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full border border-border px-3 py-2 text-sm outline-none focus:border-accent"
+            className="field-input"
           />
         </div>
         {error && <p className="text-sm text-accent">{error}</p>}
@@ -77,17 +75,17 @@ function LoginForm() {
       </form>
       <p className="mt-4 text-center text-sm text-muted">
         No account?{" "}
-        <Link href="/signup" className="text-accent hover:underline">
+        <Link href="/signup" className="font-medium text-accent hover:underline">
           Sign up
         </Link>
       </p>
-    </div>
+    </Reveal>
   );
 }
 
 export default function LoginPage() {
   return (
-    <div className="container-simen py-14">
+    <div className="container py-16">
       <Suspense fallback={<p className="text-center text-muted">Loading...</p>}>
         <LoginForm />
       </Suspense>

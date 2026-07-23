@@ -5,6 +5,7 @@ import Link from "next/link";
 import { toast } from "sonner";
 import { useCart } from "@/components/cart-provider";
 import { formatNaira } from "@/lib/types";
+import { Reveal } from "@/components/fx/reveal";
 
 export default function CartPage() {
   const {
@@ -41,9 +42,11 @@ export default function CartPage() {
   }
 
   return (
-    <div className="container-simen py-10">
-      <h1 className="section-title">Shopping cart</h1>
-      <div className="section-title-rule" />
+    <div className="container py-12">
+      <Reveal>
+        <span className="eyebrow">Cart</span>
+        <h1 className="section-title mb-8">Shopping cart</h1>
+      </Reveal>
 
       {loading ? (
         <p className="text-center text-muted">Loading cart...</p>
@@ -55,25 +58,25 @@ export default function CartPage() {
           </Link>
         </div>
       ) : (
-        <div className="grid gap-8 lg:grid-cols-3">
+        <Reveal delay={0.1} className="grid gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <div className="overflow-x-auto border border-border">
+            <div className="overflow-x-auto rounded-2xl border border-border">
               <table className="w-full min-w-[560px] text-left text-sm">
-                <thead className="border-b border-border bg-[#fafafa] text-xs uppercase tracking-wide">
+                <thead className="border-b border-border bg-surface text-xs font-medium text-muted">
                   <tr>
-                    <th className="p-3 font-bold">Product</th>
-                    <th className="p-3 font-bold">Price</th>
-                    <th className="p-3 font-bold">Qty</th>
-                    <th className="p-3 font-bold">Total</th>
-                    <th className="p-3 font-bold" />
+                    <th className="p-4">Product</th>
+                    <th className="p-4">Price</th>
+                    <th className="p-4">Qty</th>
+                    <th className="p-4">Total</th>
+                    <th className="p-4" />
                   </tr>
                 </thead>
                 <tbody>
                   {lines.map((line) => (
-                    <tr key={line.productId} className="border-b border-border">
-                      <td className="p-3">
+                    <tr key={line.productId} className="border-b border-border last:border-b-0">
+                      <td className="p-4">
                         <div className="flex items-center gap-3">
-                          <div className="relative h-16 w-16 shrink-0 overflow-hidden border border-border bg-[#fafafa]">
+                          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-surface">
                             {line.image && (
                               <Image
                                 src={line.image}
@@ -86,14 +89,14 @@ export default function CartPage() {
                           </div>
                           <Link
                             href={line.slug ? `/shop/${line.slug}` : "/shop"}
-                            className="font-bold hover:text-accent"
+                            className="font-medium hover:text-accent"
                           >
                             {line.name}
                           </Link>
                         </div>
                       </td>
-                      <td className="p-3">{formatNaira(line.price)}</td>
-                      <td className="p-3">
+                      <td className="p-4">{formatNaira(line.price)}</td>
+                      <td className="p-4">
                         <input
                           type="number"
                           min={1}
@@ -104,13 +107,13 @@ export default function CartPage() {
                               Math.max(1, Number(e.target.value) || 1)
                             )
                           }
-                          className="w-16 border border-border px-2 py-1 outline-none"
+                          className="field-input w-16 rounded-lg py-1.5 text-center"
                         />
                       </td>
-                      <td className="p-3 font-bold text-accent">
+                      <td className="p-4 font-semibold text-foreground">
                         {formatNaira(line.price * line.quantity)}
                       </td>
-                      <td className="p-3">
+                      <td className="p-4">
                         <button
                           type="button"
                           onClick={() => handleRemove(line.productId, line.name)}
@@ -126,19 +129,19 @@ export default function CartPage() {
             </div>
           </div>
 
-          <aside className="border border-border p-5 h-fit">
-            <h2 className="mb-4 text-sm font-bold uppercase tracking-wide">
+          <aside className="card-surface h-fit p-6">
+            <h2 className="mb-4 text-sm font-semibold text-foreground">
               Cart totals
             </h2>
             <div className="flex justify-between border-b border-border py-3 text-sm">
-              <span>Subtotal</span>
-              <span className="font-bold text-accent">
+              <span className="text-muted">Subtotal</span>
+              <span className="font-semibold">
                 {formatNaira(subtotalKobo)}
               </span>
             </div>
             <div className="flex justify-between py-3 text-sm">
-              <span>Total</span>
-              <span className="text-lg font-bold text-accent">
+              <span className="text-muted">Total</span>
+              <span className="text-lg font-semibold text-foreground">
                 {formatNaira(subtotalKobo)}
               </span>
             </div>
@@ -147,12 +150,12 @@ export default function CartPage() {
             </Link>
             <Link
               href="/shop"
-              className="btn-outline mt-2 w-full text-center text-[11px]"
+              className="btn-ghost mt-3 w-full text-center"
             >
               Continue shopping
             </Link>
           </aside>
-        </div>
+        </Reveal>
       )}
     </div>
   );

@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import { Reveal } from "@/components/fx/reveal";
 import type { Profile } from "@/lib/types";
 
 export const metadata = { title: "My Account" };
@@ -21,26 +22,28 @@ export default async function AccountPage() {
   const p = profile as Profile | null;
 
   return (
-    <div className="container-simen py-10">
-      <h1 className="section-title">My account</h1>
-      <div className="section-title-rule" />
+    <div className="container py-12">
+      <Reveal>
+        <span className="eyebrow">Profile</span>
+        <h1 className="section-title mb-8">My account</h1>
+      </Reveal>
 
-      <div className="mx-auto max-w-lg border border-border p-6">
+      <Reveal delay={0.1} className="card-surface max-w-lg p-6">
         <dl className="space-y-4 text-sm">
           <div>
-            <dt className="text-xs font-bold tracking-wide text-muted uppercase">
+            <dt className="text-xs font-medium text-muted">
               Name
             </dt>
-            <dd className="mt-1 font-bold">{p?.full_name || "—"}</dd>
+            <dd className="mt-1 font-semibold text-foreground">{p?.full_name || "—"}</dd>
           </div>
           <div>
-            <dt className="text-xs font-bold tracking-wide text-muted uppercase">
+            <dt className="text-xs font-medium text-muted">
               Email
             </dt>
             <dd className="mt-1">{user.email}</dd>
           </div>
           <div>
-            <dt className="text-xs font-bold tracking-wide text-muted uppercase">
+            <dt className="text-xs font-medium text-muted">
               Role
             </dt>
             <dd className="mt-1 capitalize">{p?.role ?? "customer"}</dd>
@@ -57,7 +60,7 @@ export default async function AccountPage() {
             </Link>
           )}
         </div>
-      </div>
+      </Reveal>
     </div>
   );
 }

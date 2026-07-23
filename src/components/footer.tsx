@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig } from "@/lib/site";
+import { RevealGroup, RevealItem } from "@/components/fx/reveal";
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -17,13 +18,16 @@ function GitHubIcon({ className }: { className?: string }) {
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-border bg-white">
-      <div className="container-simen grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <h3 className="mb-4 text-sm font-bold uppercase tracking-wide">
-            Contact us
-          </h3>
-          <ul className="space-y-3 text-sm text-muted">
+    <footer className="mt-auto border-t border-border bg-surface">
+      <RevealGroup
+        className="container grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-4"
+        stagger={0.1}
+      >
+        <RevealItem>
+          <span className="font-display block text-lg text-foreground">
+            Atelier Home
+          </span>
+          <ul className="mt-4 space-y-3 text-sm text-muted">
             <li className="flex gap-2">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
               {siteConfig.location}
@@ -61,13 +65,13 @@ export function Footer() {
               </a>
             </li>
           </ul>
-        </div>
+        </RevealItem>
 
-        <div>
-          <h3 className="mb-4 text-sm font-bold uppercase tracking-wide">
+        <RevealItem>
+          <h3 className="mb-4 text-sm font-semibold text-foreground">
             Service
           </h3>
-          <ul className="space-y-2 text-sm text-muted">
+          <ul className="space-y-2.5 text-sm text-muted">
             <li>
               <Link href="/about" className="hover:text-accent">
                 About us
@@ -84,13 +88,13 @@ export function Footer() {
               </Link>
             </li>
           </ul>
-        </div>
+        </RevealItem>
 
-        <div>
-          <h3 className="mb-4 text-sm font-bold uppercase tracking-wide">
+        <RevealItem>
+          <h3 className="mb-4 text-sm font-semibold text-foreground">
             Account
           </h3>
-          <ul className="space-y-2 text-sm text-muted">
+          <ul className="space-y-2.5 text-sm text-muted">
             <li>
               <Link href="/account" className="hover:text-accent">
                 My account
@@ -112,38 +116,38 @@ export function Footer() {
               </Link>
             </li>
           </ul>
-        </div>
+        </RevealItem>
 
-        <div>
-          <h3 className="mb-4 text-sm font-bold uppercase tracking-wide">
+        <RevealItem>
+          <h3 className="mb-4 text-sm font-semibold text-foreground">
             Newsletter
           </h3>
           <p className="mb-3 text-sm text-muted">
             New arrivals and quiet seasonal offers — no spam.
           </p>
-          <form className="flex border border-border">
+          <form className="flex overflow-hidden rounded-full border border-border bg-white">
             <input
               type="email"
               placeholder="Your email"
-              className="w-full px-3 py-2 text-sm outline-none"
+              className="w-full px-4 py-2 text-sm outline-none"
               aria-label="Email"
             />
-            <button type="button" className="btn-accent shrink-0 border-0 px-3">
-              OK
+            <button type="button" className="btn-accent shrink-0 rounded-full px-4 py-2 text-xs">
+              Sign up
             </button>
           </form>
-        </div>
-      </div>
+        </RevealItem>
+      </RevealGroup>
 
-      <div className="border-t border-border py-4 text-center text-xs text-muted">
+      <div className="border-t border-border py-5 text-center text-xs text-muted">
         © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
         <span className="mx-1.5">·</span>
-        Author{" "}
+        Built by{" "}
         <a
           href={siteConfig.github.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-bold text-foreground hover:text-accent"
+          className="font-medium text-foreground hover:text-accent"
         >
           {siteConfig.author}
         </a>

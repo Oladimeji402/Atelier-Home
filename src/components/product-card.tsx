@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingCart } from "lucide-react";
+import { Plus } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import type { Product } from "@/lib/types";
 import { formatNaira } from "@/lib/types";
 import { useCart } from "@/components/cart-provider";
+import { Magnetic } from "@/components/fx/magnetic";
 
 export function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart();
@@ -31,8 +32,8 @@ export function ProductCard({ product }: { product: Product }) {
   }
 
   return (
-    <article className="product-card group relative border border-border bg-white">
-      <div className="relative aspect-square overflow-hidden bg-[#fafafa]">
+    <article className="product-card group relative">
+      <div className="relative aspect-square overflow-hidden rounded-2xl bg-surface">
         <Link href={`/shop/${product.slug}`}>
           {product.image_url ? (
             <Image
@@ -49,47 +50,44 @@ export function ProductCard({ product }: { product: Product }) {
           )}
         </Link>
 
-        <div className="absolute top-2 left-2 flex flex-col gap-1">
+        <div className="absolute top-3 left-3 flex flex-col gap-1.5">
           {product.is_new && (
-            <span className="bg-badge-new px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">
+            <span className="rounded-full bg-badge-new px-2.5 py-1 text-[10px] font-semibold text-white">
               New
             </span>
           )}
           {product.is_sale && (
-            <span className="bg-accent px-2 py-0.5 text-[10px] font-bold tracking-wide text-white uppercase">
+            <span className="rounded-full bg-accent px-2.5 py-1 text-[10px] font-semibold text-white">
               Sale
             </span>
           )}
         </div>
 
-        <div className="product-actions absolute right-2 bottom-2 left-2 flex translate-y-2 justify-center opacity-0 transition-all duration-300">
-          <button
-            type="button"
-            onClick={handleAdd}
-            disabled={adding || product.stock < 1}
-            className="btn-accent w-full text-[11px] disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <ShoppingCart className="h-3.5 w-3.5" />
-            {product.stock < 1
-              ? "Out of stock"
-              : added
-                ? "Added"
-                : adding
-                  ? "Adding..."
-                  : "Add to cart"}
-          </button>
+        <div className="product-actions absolute right-3 bottom-3 translate-y-2 opacity-0 transition-all duration-300">
+          <Magnetic strength={0.5} className="inline-block">
+            <button
+              type="button"
+              onClick={handleAdd}
+              disabled={adding || product.stock < 1}
+              aria-label="Add to cart"
+              data-cursor-hover
+              className="flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-background shadow-md transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              <Plus className={`h-4 w-4 ${added ? "rotate-45" : ""} transition-transform`} />
+            </button>
+          </Magnetic>
         </div>
       </div>
 
-      <div className="space-y-1 p-4 text-center">
+      <div className="mt-3 space-y-1">
         <Link
           href={`/shop/${product.slug}`}
-          className="block text-sm font-bold text-foreground transition-colors hover:text-accent"
+          className="block text-sm font-medium text-foreground transition-colors hover:text-accent"
         >
           {product.name}
         </Link>
-        <div className="flex items-center justify-center gap-2 text-sm">
-          <span className="font-bold text-accent">
+        <div className="flex items-center gap-2 text-sm">
+          <span className="font-semibold text-foreground">
             {formatNaira(product.price_kobo)}
           </span>
           {product.compare_at_price_kobo &&
@@ -99,6 +97,9 @@ export function ProductCard({ product }: { product: Product }) {
               </span>
             )}
         </div>
+        {product.stock < 1 && (
+          <span className="text-xs text-muted">Out of stock</span>
+        )}
       </div>
     </article>
   );

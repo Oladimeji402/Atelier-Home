@@ -72,15 +72,15 @@ export default async function CheckoutSuccessPage({ searchParams }: Props) {
   }
 
   return (
-    <div className="container-simen py-16 text-center">
-      <h1 className="section-title">
+    <div className="container py-16 text-center">
+      <span className="eyebrow">Order status</span>
+      <h1 className="section-title mb-6">
         {isDemo
           ? "Demo order placed"
           : verified
             ? "Payment successful"
             : "Thank you"}
       </h1>
-      <div className="section-title-rule" />
 
       {isDemo ? (
         <div className="mx-auto max-w-lg space-y-3 text-sm text-muted">

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Reveal, RevealGroup, RevealItem } from "@/components/fx/reveal";
 import type { Category } from "@/lib/types";
 
 const fallbackImages: Record<string, string> = {
@@ -19,37 +20,40 @@ const fallbackImages: Record<string, string> = {
 
 export function CategoryGrid({ categories }: { categories: Category[] }) {
   return (
-    <section className="container-simen py-8">
-      <h2 className="section-title">Suggest collection</h2>
-      <div className="section-title-rule" />
+    <section className="container py-14">
+      <Reveal>
+        <span className="eyebrow">Browse</span>
+        <h2 className="section-title mb-8">Shop by collection</h2>
+      </Reveal>
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+      <RevealGroup className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
         {categories.map((cat) => {
           const src =
             cat.image_url || fallbackImages[cat.slug] || fallbackImages.decor;
           return (
-            <Link
-              key={cat.id}
-              href={`/shop?category=${cat.slug}`}
-              className="group relative aspect-square overflow-hidden border border-border"
-            >
-              <Image
-                src={src}
-                alt={cat.name}
-                fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                sizes="(max-width: 768px) 50vw, 16vw"
-              />
-              <div className="absolute inset-0 bg-black/30 transition-colors group-hover:bg-black/40" />
-              <div className="absolute inset-0 flex items-center justify-center p-2">
-                <span className="text-center text-sm font-bold tracking-wide text-white uppercase">
-                  {cat.name}
-                </span>
-              </div>
-            </Link>
+            <RevealItem key={cat.id}>
+              <Link
+                href={`/shop?category=${cat.slug}`}
+                className="group relative aspect-square block overflow-hidden rounded-2xl"
+              >
+                <Image
+                  src={src}
+                  alt={cat.name}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) 50vw, 16vw"
+                />
+                <div className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/35" />
+                <div className="absolute inset-0 flex items-center justify-center p-2">
+                  <span className="text-center text-sm font-medium text-white">
+                    {cat.name}
+                  </span>
+                </div>
+              </Link>
+            </RevealItem>
           );
         })}
-      </div>
+      </RevealGroup>
     </section>
   );
 }
